@@ -4,6 +4,12 @@
 
 These decisions are inferred from implemented boundaries and documented operational constraints. They explain observed design; they do not invent a historical ADR process or attribute every upstream framework choice to original project work.
 
+## The decision behind the decisions
+
+The founding goal was to give different intelligence responsibilities their own owners: product intent, expert composition, atomic work, source knowledge, persistent memory, feedback, reasoning preparation, and inference. The decisions below translate that vision into software rather than define the vision through infrastructure choices.
+
+The architecture demonstrates composition and authority boundaries. Their broader productivity/quality benefits remain to be measured against established approaches; the [framework comparison](research-context.md) keeps that distinction explicit. [Intelligence architecture](intelligence-architecture.md) explains the original hypothesis and current implementation scope.
+
 ## 1. Keep authoritative computation outside language generation
 
 **Choice:** the deterministic package produces typed artifacts and provenance; rendering consumes validated sources and produces language under a separate contract.

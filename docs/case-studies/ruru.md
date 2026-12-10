@@ -1,10 +1,55 @@
-# Ruru: integrating an AI-native application end to end
+# Ruru — specialized intelligence with personal continuity
 
-[Repository overview](../../README.md) · [Evidence and status](../implementation-status.md)
+[KalRu](../../README.md) · [Intelligence architecture](../intelligence-architecture.md) · [Implementation record](../implementation-status.md)
 
-Ruru is the reference application for KalRu's orchestration and application-runtime boundaries. The engineering problem is to combine conversational interaction, deterministic domain output, persistent personal context, and independently hosted inference without letting the browser or model become the authority for identity, ownership, or calculation.
+<a id="ruru-integrating-an-ai-native-application-end-to-end"></a>
 
-This case study concerns software integration and operational behavior. It makes no scientific prediction claim or commercial adoption claim. The private domain methodology, prompts, and algorithms are excluded.
+## The application idea
+
+Ruru asks how specialized domain computation, remembered personal context, and generative language can work together as an intelligent application. The objective is a conversation informed by explicit domain evidence and the person's own stated context, rather than a generic chat whose entire knowledge and behavior are delegated to a model.
+
+The reference domain is astrology. This case study concerns the architecture of encoded domain reasoning and application continuity; it does not validate astrological predictions scientifically. Private rules, methodology, and personal source material remain excluded.
+
+## Three sources, three kinds of authority
+
+The first source is specialized computation. The deterministic engine produces calculations and encoded-rule outputs with declared identity and lineage. The second is personal context: what the person actually stated, confirmed, corrected, or asked to retain. The third is language generation, which expresses an eligible source package.
+
+Those sources should cooperate without becoming interchangeable. A remembered goal can shape the relevance of an answer without modifying a calculation. A generated interpretation can suggest a candidate without becoming a user fact. A new conversation can use retained context without pretending that the model was trained on that person.
+
+```mermaid
+flowchart TB
+    Q[Person's question and current intent] --> A[Eligible response context]
+    D[Deterministic domain evidence] --> A
+    P[Structured personal context] --> A
+    H[Completed interaction history] --> A
+    A --> G[Bounded language rendering]
+    G --> V[Validation and accepted response]
+    V --> X[Application experience]
+    X -. completed user statements .-> L[Validated context update]
+    L --> P
+```
+
+*The loop updates application context. It does not change domain rules or train model weights, and generated prose is not automatically learned as truth.*
+
+## The difficult design problem: an answer needs reasons a person can inspect
+
+The research/development history exposed a gap between technical lineage and an understandable explanation. Mapping a response to internal identifiers was insufficient if a reviewer could not inspect the facts, derived evidence, and rule application behind the claim.
+
+That motivated an explicit explanation design, with bounded projections for ordinary use and deeper review. The important lesson is architectural: explainability should be built into source contracts, not reconstructed from a fluent model explanation after generation. Current projections and deferred review/qualification remain at the scopes recorded in the implementation ledger.
+
+## What became working software
+
+Ruru connects deterministic preparation, personal-context selection, constrained generation, validation, and a complete conversational application. The implementation extends across interface, trusted identity, backend orchestration, durable conversations, structured memory, separate inference, and delivery. Its bounded learner validates proposed updates from completed owned user messages and keeps correction/provenance semantics explicit.
+
+The accomplishment is that the intelligence architecture is exercised by an actual application path. A source boundary can be followed from computation through rendering and persistence; a context correction has application state rather than only prompt wording. Historical integration/qualification and later release gates are distinct evidence layers below.
+
+## Existing approaches and the contribution
+
+Retrieval-augmented and tool-grounded applications already combine external information with generation. Ruru's design priority is the separate authority of deterministic domain artifacts, personal context, and wording, within the broader KalRu architecture. This is an application-specific contribution built from established ideas, not proof that the design is unprecedented.
+
+No comparison establishes better advice, personalization, factuality, or user outcomes than a generic assistant or another framework. Those are potential benefits requiring task-specific/user evaluation. The [framework assessment](../research-context.md) explains where the architecture overlaps with existing systems.
+
+The following sections retain the implementation depth that supports the application idea.
 
 ## Application architecture
 

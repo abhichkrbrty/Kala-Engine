@@ -69,7 +69,7 @@ def check(files: list[Path]) -> list[str]:
 
 
 def anchors(path: Path) -> set[str]:
-    found: set[str] = set()
+    found: set[str] = set(re.findall(r'\bid=["\']([^"\']+)["\']', path.read_text()))
     seen: dict[str, int] = {}
     for line in path.read_text().splitlines():
         if not re.match(r"^#{1,6}\s", line):

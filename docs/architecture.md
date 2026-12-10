@@ -1,12 +1,23 @@
-# Architecture and responsibility boundaries
+# KalRu architecture: responsibilities before services
 
-[Repository overview](../README.md) · [Evidence ledger](implementation-status.md)
+[Project](../README.md) · [Intelligence design](intelligence-architecture.md) · [Comparative context](research-context.md) · [Implementation ledger](implementation-status.md)
 
-KalRu is a modular Python runtime with application-facing services and a reusable orchestration substrate. It is not necessary to turn every module into a network service to isolate responsibilities. The deterministic domain engine is a package integration; inference is a separately hosted service; memory and execution state use persistence interfaces.
+The architectural objective is to coordinate different kinds of intelligence without erasing their meaning. Product intent, domain expertise, small computations, retained context, source knowledge, feedback, and language inference have different owners and change rules. The runtime composes them through explicit interfaces.
 
-![System architecture](../assets/architecture/system-light.svg)
+The founding adapter → expert → skill hierarchy organized reuse. Separate memory/knowledge/learning channels kept experience, source material, and change records distinct. Replaceable inference allowed model capability to evolve without acquiring ownership of deterministic calculations or application state. These are established modular principles expressed through this project's priorities and working application.
 
-[Editable diagram and dark-mode rendering](../assets/diagrams/README.md).
+The diagram below shows how that design maps into software and infrastructure. The deeper [intelligence architecture](intelligence-architecture.md) explains each responsibility; the [framework comparison](research-context.md) distinguishes structural contributions from unmeasured benefits.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../assets/architecture/system-dark.svg">
+  <img alt="Implemented KalRu and Ruru paths with deterministic computation, context, state and independently hosted inference" src="../assets/architecture/system-light.svg">
+</picture>
+
+*Implementation topology of the intelligence design. Generic execution and specialized Ruru services are related paths, not one mandatory call chain.*
+
+The system is modular application software rather than a requirement to make each responsibility a network service. Deterministic domain logic is a package integration; inference has an independent serving boundary. Reuse and inspectable authority are demonstrated by interfaces and integration. Improvements in product quality, development effort, or performance against other architectures remain unmeasured.
+
+<a id="architecture-and-responsibility-boundaries"></a>
 
 ## Layers verified in the implementation
 
