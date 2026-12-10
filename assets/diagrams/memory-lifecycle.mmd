@@ -1,0 +1,16 @@
+flowchart TD
+    A[Completed owned user message] --> B[Bounded learner extraction]
+    B --> C[Validate ownership, schema and source]
+    C --> D[Accept user-stated structured item]
+    C --> E[Candidate inference requires separate status]
+    C --> F[Reject invalid or disallowed proposal]
+    D --> G[Durable Personal Map with provenance]
+    E --> G
+    G --> H[Confirm / correct / supersede / forget]
+    H --> G
+    G --> I[Select eligible bounded context for future request]
+    J[Completed conversation window] --> K[Separate conversational channel]
+    I --> L[Renderer context with authority boundaries]
+    K --> L
+    M[Deterministic source artifacts] --> L
+    L --> N[Generated language does not rewrite source facts]

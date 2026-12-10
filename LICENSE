@@ -1,0 +1,37 @@
+PUBLIC SHOWCASE LICENSE SCOPE
+
+Copyright (c) 2026 Abhi Chakraborty
+
+This repository is a public engineering showcase, not a license grant for the
+privately maintained KalRu, Ruru, Ruru-Astro, or inference implementations.
+No private source code, domain rules, prompts, models, data, trademarks, or
+service access rights are granted by this file.
+
+Documentation and diagrams (README.md, docs/, assets/, CONTRIBUTING.md and
+SECURITY.md): all rights reserved, except that permission is granted to view
+and share unmodified copies with attribution for portfolio review. This grant
+covers only content intentionally published in this repository.
+
+The independently written public software in examples/, tests/, tools/ and
+.github/workflows/ is licensed under the MIT License below. This MIT grant
+applies only to those public files, not to the private systems they illustrate.
+
+MIT License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

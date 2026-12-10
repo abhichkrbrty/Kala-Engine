@@ -1,0 +1,33 @@
+sequenceDiagram
+    autonumber
+    participant U as Browser
+    participant B as Trusted Next.js BFF
+    participant K as KalRu product API
+    participant P as PostgreSQL
+    participant R as Redis
+    participant D as Deterministic package
+    participant I as Renderer / inference
+    U->>B: Text and stable logical request key
+    B->>B: Validate session and access policy
+    B->>K: Server-authenticated signed principal
+    K->>K: Validate identity, input, consent and profile
+    K->>P: Resolve canonical conversation and request
+    alt Completed matching request
+        P-->>K: Stored assistant result
+        K-->>B: SSE started, completed
+    else New logical request
+        K->>R: Rate limit and coordination checks
+        K->>P: Durable reservation and message records
+        K->>P: Load bounded history, artifacts and context
+        K->>D: Reuse or prepare deterministic sources
+        D-->>K: Validated source artifacts
+        K-->>B: SSE started, status
+        K->>I: Bounded render input and capacity policy
+        I-->>K: Structured candidate
+        K->>K: Validate product-safe result
+        K-->>B: SSE text_delta
+        K->>P: Store source link and complete response
+        K-->>B: SSE completed
+        K->>P: Best-effort bounded learning updates
+    end
+    B-->>U: Proxy semantic events without buffering

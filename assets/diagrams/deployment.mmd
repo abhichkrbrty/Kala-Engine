@@ -1,0 +1,17 @@
+flowchart TD
+    A[Browser] --> B[Web / trusted BFF host]
+    B --> C[KalRu CPU application container]
+    subgraph CPU[Application infrastructure boundary]
+        C --> D[PostgreSQL durable product and runtime state]
+        C --> E[Redis limits and coordination]
+        C --> F[Installed deterministic package wheel]
+    end
+    C -->|Authenticated HTTP| G[vLLM GPU container]
+    subgraph GPU[Separate inference host]
+        G --> H[Pinned model revision]
+        H --> I[Runtime model cache volume]
+    end
+    J[GitHub Actions build and test] --> K[Immutable image artifacts]
+    K -.->|Release procedure| C
+    K -.->|Release procedure| G
+    L[Optional Qdrant backend] -.-> C

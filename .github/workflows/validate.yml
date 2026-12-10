@@ -1,0 +1,73 @@
+name: Public repository validation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reference:
+    name: Python ${{ matrix.python }} / public reference
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Validate repository content
+        run: |
+          python3 tools/check_repository.py
+          python3 tools/build_overview.py --check
+      - name: Test reference behavior
+        run: python3 -m unittest discover -s tests -v
+      - name: Run documented demonstration
+        run: python3 -m examples.reference_runtime.run
+
+  diagrams:
+    name: Mermaid / light and dark
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '22'
+      - name: Install pinned renderer outside checkout
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+        run: npm install --prefix "$RUNNER_TEMP/kalru-render" @mermaid-js/mermaid-cli@11.12.0 --no-audit --no-fund --ignore-scripts
+      - name: Render eight diagrams in both themes
+        env:
+          CHROME_BIN: /usr/bin/google-chrome
+        run: MMDC="$RUNNER_TEMP/kalru-render/node_modules/.bin/mmdc" node tools/render_diagrams.mjs
+
+  secrets:
+    name: Gitleaks / history and working tree
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          fetch-depth: 0
+      - name: Download and verify pinned scanner
+        env:
+          GITLEAKS_VERSION: 8.30.1
+        run: |
+          scanner_dir="$RUNNER_TEMP/kalru-gitleaks"
+          mkdir -p "$scanner_dir"
+          cd "$scanner_dir"
+          archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          release="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
+          curl --fail --silent --show-error --location "$release/$archive" --output "$archive"
+          curl --fail --silent --show-error --location "$release/gitleaks_${GITLEAKS_VERSION}_checksums.txt" --output checksums.txt
+          rg "  ${archive}$" checksums.txt | sha256sum --check
+          tar -xzf "$archive" gitleaks
+          echo "$scanner_dir" >> "$GITHUB_PATH"
+      - name: Scan history
+        run: gitleaks git . --log-opts=--all --redact --no-banner
+      - name: Scan working tree
+        run: gitleaks dir . --redact --no-banner

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 880" role="img" aria-labelledby="title desc">
+<title id="title">KalRu — modular AI orchestration and application runtime</title>
+<desc id="desc">A browser connects to a trusted BFF and scoped FastAPI API. Generic adapter/expert/skill execution and Ruru-specific services use reasoning, deterministic package artifacts, persistent context, and an independent inference service. PostgreSQL stores durable state, Redis coordinates work, and Qdrant retrieval is optional.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#82abd0"/></marker></defs>
+<rect width="1200" height="880" rx="16" fill="#101827"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#f0f5fb">
+<text x="32" y="43" font-size="28" font-weight="700" fill="#8bc8f3">KALRU</text>
+<text x="172" y="43" font-size="25" font-weight="600" fill="#f0f5fb">Modular AI orchestration &amp; application runtime</text>
+<text x="32" y="75" font-size="17" font-weight="400" fill="#b4c9dd">Verified component boundaries · private implementation, public engineering showcase</text>
+<text x="32" y="119" font-size="14" font-weight="700" fill="#8bc8f3">APPLICATION &amp; TRUST BOUNDARY</text>
+<rect x="32" y="137" width="306" height="104" rx="9" fill="#20364c" stroke="#456681" stroke-width="1.5"/>
+<text x="50" y="168" font-size="20" font-weight="600" fill="#f0f5fb">Product application</text>
+<text x="50" y="195" font-size="17" font-weight="400" fill="#b4c9dd">React · Next.js · TypeScript</text>
+<text x="50" y="219" font-size="17" font-weight="400" fill="#b4c9dd">Same-origin product requests</text>
+<rect x="392" y="137" width="352" height="104" rx="9" fill="#20364c" stroke="#456681" stroke-width="1.5"/>
+<text x="410" y="168" font-size="20" font-weight="600" fill="#f0f5fb">Trusted BFF</text>
+<text x="410" y="195" font-size="17" font-weight="400" fill="#b4c9dd">Auth.js session and access policy</text>
+<text x="410" y="219" font-size="17" font-weight="400" fill="#b4c9dd">Server-signed principal assertion</text>
+<rect x="798" y="137" width="370" height="104" rx="9" fill="#20364c" stroke="#456681" stroke-width="1.5"/>
+<text x="816" y="168" font-size="20" font-weight="600" fill="#f0f5fb">API / authentication</text>
+<text x="816" y="195" font-size="17" font-weight="400" fill="#b4c9dd">FastAPI validation and scoped access</text>
+<text x="816" y="219" font-size="17" font-weight="400" fill="#b4c9dd">No client-selected backend identity</text>
+<path d="M 338 189 H 386" fill="none" stroke="#82abd0" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 744 189 H 792" fill="none" stroke="#82abd0" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="32" y="288" width="1136" height="319" rx="12" fill="#182638" stroke="#456681"/>
+<text x="52" y="318" font-size="14" font-weight="700" fill="#8bc8f3">KALRU APPLICATION RUNTIME</text>
+<rect x="52" y="340" width="454" height="104" rx="9" fill="#20364c" stroke="#456681" stroke-width="1.5"/>
+<text x="70" y="371" font-size="20" font-weight="600" fill="#f0f5fb">Generic orchestration</text>
+<text x="70" y="398" font-size="17" font-weight="400" fill="#b4c9dd">Product adapters → experts → atomic skills</text>
+<text x="70" y="422" font-size="17" font-weight="400" fill="#b4c9dd">Ordered workflows and side-effect traces</text>
+<rect x="640" y="340" width="508" height="104" rx="9" fill="#20364c" stroke="#456681" stroke-width="1.5"/>
+<text x="658" y="371" font-size="20" font-weight="600" fill="#f0f5fb">Ruru product services</text>
+<text x="658" y="398" font-size="17" font-weight="400" fill="#b4c9dd">Profile readiness · canonical conversations</text>
+<text x="658" y="422" font-size="17" font-weight="400" fill="#b4c9dd">Idempotency · message lifecycle · context</text>
+<path d="M 980 241 V 264 H 280 V 334" fill="none" stroke="#82abd0" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 980 264 H 894 V 334" fill="none" stroke="#82abd0" stroke-width="1.8" marker-end="url(#arrow)"/>
+<rect x="52" y="480" width="310" height="104" rx="9" fill="#20364c" stroke="#456681" stroke-width="1.5"/>
+<text x="70" y="511" font-size="20" font-weight="600" fill="#f0f5fb">Reasoning / context</text>
+<text x="70" y="538" font-size="17" font-weight="400" fill="#b4c9dd">Bounded request preparation</text>
+<text x="70" y="562" font-size="17" font-weight="400" fill="#b4c9dd">Scoped retrieval channels</text>
+<rect x="442" y="480" width="310" height="104" rx="9" fill="#20364c" stroke="#456681" stroke-width="1.5"/>
+<text x="460" y="511" font-size="20" font-weight="600" fill="#f0f5fb">Deterministic package</text>
+<text x="460" y="538" font-size="17" font-weight="400" fill="#b4c9dd">Validated source artifacts</text>
+<text x="460" y="562" font-size="17" font-weight="400" fill="#b4c9dd">Reproducible lineage</text>
+<rect x="832" y="480" width="316" height="104" rx="9" fill="#20364c" stroke="#456681" stroke-width="1.5"/>
+<text x="850" y="511" font-size="20" font-weight="600" fill="#f0f5fb">Inference boundary</text>
+<text x="850" y="538" font-size="17" font-weight="400" fill="#b4c9dd">Model / provider policy</text>
+<text x="850" y="562" font-size="17" font-weight="400" fill="#b4c9dd">Capacity and health controls</text>
+<path d="M 280 444 V 474" fill="none" stroke="#82abd0" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 820 444 V 459 H 597 V 474" fill="none" stroke="#82abd0" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 1000 444 V 474" fill="none" stroke="#82abd0" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 362 532 H 400 V 591 H 800 V 532 H 826" fill="none" stroke="#82abd0" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 752 532 H 826" fill="none" stroke="#82abd0" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="32" y="662" font-size="14" font-weight="700" fill="#8bc8f3">CONTEXT</text>
+<text x="432" y="662" font-size="14" font-weight="700" fill="#8bc8f3">PERSISTENCE</text>
+<text x="832" y="662" font-size="14" font-weight="700" fill="#8bc8f3">MODEL SERVING</text>
+<rect x="32" y="686" width="340" height="112" rx="9" fill="#20364c" stroke="#456681" stroke-width="1.5"/>
+<text x="50" y="717" font-size="20" font-weight="600" fill="#f0f5fb">Memory / knowledge / learning</text>
+<text x="50" y="744" font-size="17" font-weight="400" fill="#b4c9dd">Bounded context and provenance</text>
+<text x="50" y="768" font-size="17" font-weight="400" fill="#b4c9dd">Optional Qdrant retrieval index</text>
+<rect x="432" y="686" width="340" height="112" rx="9" fill="#20364c" stroke="#456681" stroke-width="1.5"/>
+<text x="450" y="717" font-size="20" font-weight="600" fill="#f0f5fb">PostgreSQL + Redis</text>
+<text x="450" y="744" font-size="17" font-weight="400" fill="#b4c9dd">Durable product / request state</text>
+<text x="450" y="768" font-size="17" font-weight="400" fill="#b4c9dd">Rate limits and coordination</text>
+<rect x="832" y="686" width="336" height="112" rx="9" fill="#20364c" stroke="#456681" stroke-width="1.5"/>
+<text x="850" y="717" font-size="20" font-weight="600" fill="#f0f5fb">Independent GPU service</text>
+<text x="850" y="744" font-size="17" font-weight="400" fill="#b4c9dd">Authenticated HTTP → vLLM</text>
+<text x="850" y="768" font-size="17" font-weight="400" fill="#b4c9dd">Pinned model revision and cache</text>
+<path d="M 206 584 V 680" fill="none" stroke="#82abd0" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 1148 392 H 1182 V 633 H 602 V 680" fill="none" stroke="#82abd0" stroke-width="1.8" marker-end="url(#arrow)"/>
+<path d="M 990 584 V 680" fill="none" stroke="#82abd0" stroke-width="1.8" marker-end="url(#arrow)"/>
+<text x="32" y="842" font-size="16" font-weight="400" fill="#b4c9dd">Package calls and HTTP serving are separate integration mechanisms. Hosting / qualification status is documented.</text>
+</g></svg>

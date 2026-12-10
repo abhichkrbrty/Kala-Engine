@@ -1,0 +1,16 @@
+flowchart TD
+    A[Validated and authorized platform request] --> B[Product adapter registry]
+    B --> C[Adapter operation dispatch]
+    C --> D[Expert registry]
+    D --> E[Ordered workflow runner]
+    E --> F[Atomic skill registry]
+    F --> G[Deterministic computation]
+    F --> H[Scoped retrieval]
+    F --> I[Reasoning context assembly]
+    I --> J[Inference boundary]
+    G --> K[Workflow outputs and trace]
+    H --> K
+    J --> K
+    K --> L[Explicit side effects and separate trace]
+    L --> M[Structured expert response]
+    B --> N[Unknown adapter rejected]

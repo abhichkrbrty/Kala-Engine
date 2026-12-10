@@ -1,0 +1,34 @@
+[
+  {
+    "source": "assets/diagrams/system-architecture.mmd",
+    "markdown": null
+  },
+  {
+    "source": "assets/diagrams/expert-routing.mmd",
+    "markdown": "docs/orchestration.md"
+  },
+  {
+    "source": "assets/diagrams/request-sequence.mmd",
+    "markdown": "docs/request-lifecycle.md"
+  },
+  {
+    "source": "assets/diagrams/memory-lifecycle.mmd",
+    "markdown": "docs/memory-and-context.md"
+  },
+  {
+    "source": "assets/diagrams/inference.mmd",
+    "markdown": "docs/inference.md"
+  },
+  {
+    "source": "assets/diagrams/application-integration.mmd",
+    "markdown": "docs/api-design.md"
+  },
+  {
+    "source": "assets/diagrams/deployment.mmd",
+    "markdown": "docs/deployment.md"
+  },
+  {
+    "source": "assets/diagrams/recovery.mmd",
+    "markdown": "docs/reliability.md"
+  }
+]

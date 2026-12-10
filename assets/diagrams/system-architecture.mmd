@@ -1,0 +1,45 @@
+flowchart LR
+    accTitle: KalRu system architecture
+    accDescr: Applications use a trusted BFF and typed API. Generic orchestration composes adapters, experts and skills. Ruru product services coordinate deterministic package artifacts and context before independent model inference. PostgreSQL owns durable state and Redis coordinates work.
+    subgraph APP[Product application]
+        direction TB
+        UI[React / Next.js browser]
+        BFF[Trusted BFF<br/>Auth.js identity and principal signing]
+        UI --> BFF
+    end
+    subgraph CORE[KalRu application runtime]
+        direction TB
+        API[FastAPI boundary<br/>Validation and scoped access]
+        GENERIC[Generic orchestration<br/>Product adapters]
+        EXPERT[Experts and atomic skills<br/>Ordered workflows]
+        RURU[Ruru product services<br/>Readiness, ownership, request lifecycle]
+        DOMAIN[Deterministic package<br/>Validated artifacts and lineage]
+        REASON[Reasoning / context preparation]
+        RENDER[Validated product rendering]
+        INFER[Inference interface<br/>Model, provider and capacity policy]
+        API --> GENERIC --> EXPERT --> REASON --> INFER
+        API --> RURU --> DOMAIN
+        RURU --> RENDER --> INFER
+        DOMAIN --> RENDER
+    end
+    subgraph STATE[Persistence and context]
+        direction TB
+        CONTEXT[Memory / knowledge / learning<br/>Bounded product context]
+        PG[(PostgreSQL<br/>Durable state and request identity)]
+        REDIS[(Redis<br/>Limits and coordination)]
+        VECTOR[Optional vector backend<br/>Qdrant integration in code]
+        CONTEXT --> PG
+        CONTEXT -.-> VECTOR
+    end
+    subgraph GPU[Independent inference infrastructure]
+        direction TB
+        VLLM[OpenAI-compatible vLLM server]
+        MODEL[Pinned model revision<br/>Runtime weights and cache]
+        VLLM --> MODEL
+    end
+    BFF --> API
+    RURU <--> PG
+    RURU --> REDIS
+    RURU --> CONTEXT
+    REASON --> CONTEXT
+    INFER -->|Authenticated HTTP| VLLM

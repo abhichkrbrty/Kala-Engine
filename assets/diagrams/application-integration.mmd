@@ -1,0 +1,12 @@
+flowchart LR
+    A[React browser] -->|Same-origin session request| B[Next.js BFF]
+    C[Native client: local qualification] -->|Opaque mobile credential| B
+    B --> D[Resolve trusted identity and access policy]
+    D -->|Server credentials and signed principal| E[KalRu product API]
+    E --> F[Profile / conversation / map / explanation services]
+    F --> G[PostgreSQL product repositories]
+    F --> H[Domain package and inference]
+    E --> I[Redacted JSON or semantic SSE]
+    I --> B
+    B --> A
+    B --> C

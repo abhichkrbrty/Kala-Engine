@@ -1,0 +1,14 @@
+flowchart TD
+    A[Logical request lookup] --> B{Existing state?}
+    B -->|Completed and matching| C[Replay persisted response]
+    B -->|Payload conflict| D[Reject conflict]
+    B -->|Active execution| E[Return in-progress]
+    B -->|New| F[Reserve durable request]
+    F --> G[Admission and execution]
+    G --> H{Validated result and durable write?}
+    H -->|Yes| I[Emit completed]
+    H -->|No| J[Record failed and emit safe failure]
+    G --> K[Disconnect or process interruption]
+    K --> L[Abort or stale-request recovery policy]
+    L --> M[Release / expire capacity lease]
+    L --> N[Explicit new send required for terminal failure]
