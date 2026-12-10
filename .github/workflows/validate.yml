@@ -57,6 +57,7 @@ jobs:
         env:
           GITLEAKS_VERSION: 8.30.1
         run: |
+          set -euo pipefail
           scanner_dir="$RUNNER_TEMP/kalru-gitleaks"
           mkdir -p "$scanner_dir"
           cd "$scanner_dir"
@@ -64,7 +65,7 @@ jobs:
           release="https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}"
           curl --fail --silent --show-error --location "$release/$archive" --output "$archive"
           curl --fail --silent --show-error --location "$release/gitleaks_${GITLEAKS_VERSION}_checksums.txt" --output checksums.txt
-          rg "  ${archive}$" checksums.txt | sha256sum --check
+          awk -v target="$archive" '$2 == target {print}' checksums.txt | sha256sum --check --strict
           tar -xzf "$archive" gitleaks
           echo "$scanner_dir" >> "$GITHUB_PATH"
       - name: Scan history
